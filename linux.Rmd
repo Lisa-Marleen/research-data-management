@@ -1,0 +1,167 @@
+---
+title: "Linux"
+subtitle: "12-GEO-M-SK01: Research Data Management"
+author: "Guido Kraemer"
+output:
+  xaringan::moon_reader:
+    css: ["default", "metropolis-fonts", "metropolis", "custom.css"]
+    self_contained: true
+    nature:
+      ratio: '16:9'
+      highlightLines: true
+      countIncrementalSlides: false
+      highlightStyle: default
+      highlightSpans: false
+---
+
+# Pre-class
+- Read the documentation of the HPC cluster [here](https://www.sc.uni-leipzig.de/user-doc/quickstart/hpc/)
+  - ssh into `login01.sc.uni-leipzig.de`. You need a university IP (eduroam/VPN).
+    ```{bash, eval = FALSE}
+    ssh username@login01.sc.uni-leipzig.de
+    ```
+- Materials:
+  - video lectures https://missing.csail.mit.edu/
+    - Listen to the first two lectures
+  - nice and simple https://linuxvoyage.github.io/
+    - Get familiar with the "Grasshopper" level
+    - The Filesystem
+    - Process Utilization
+    - Network Sharing
+    - Network Basics
+
+---
+# Additional Materials
+
+- https://cmdchallenge.com/ some simple exercises
+- https://linuxvoyage.github.io/ has links to some advanced materials
+- http://linuxcommand.org/index.php has a very gentle introduction
+- official course by the Linux Foundation:
+  https://learning.edx.org/course/course-v1:LinuxFoundationX+LFS101x+2T2021/home
+- https://missing.csail.mit.edu/ has more than just CLI
+
+---
+# Advanced
+if you don't have an ssh key yet, create one. Copy it to the cluster you can
+either do this using
+  * [ ] 
+```{bash, eval = FALSE}
+ssh-keygen # create the ssh key, use a passphrase!
+ssh-copy-id username@login01.sc.uni-leipzig.de
+```
+
+If your key is not in a default location (usually `~/.ssh/id_$ALGORITHM.pub`) you can specify the key file with `-i`
+```{bash, eval = FALSE}
+ssh-copy-id -i /path/to/key.pub username@login01.sc.uni-leipzig.de
+```
+
+or upload the public key manually on the account page on
+https://portal.sc.uni-leipzig.de
+
+---
+# In class: Basics
+
+Exercises of the first two "The Missing Semester of Your CS Education" lectures
+
+- https://missing.csail.mit.edu/2020/course-shell/
+- https://missing.csail.mit.edu/2020/shell-tools/
+
+
+---
+# In class: Copying files
+
+copy a file to the cluster with `scp`, `rsync` or a similar tool
+```{bash, eval = FALSE}
+echo "Hello" > test.txt
+cat test.txt
+scp test.txt export01.sc.uni-leipzig.de:~
+ssh login01.sc.uni-leipzig.de
+cat test.txt
+```
+
+Note: copying large files over `login01` does not work, you have to use `export01`
+
+---
+
+# In class: Running programs
+
+Log into the cluster load a python module and run
+
+```{bash, eval = FALSE}
+module load Python
+python -c "print('hello world')"
+```
+
+the program should output `hello world`
+
+Copy your project to the cluster and try to get it to run.
+
+---
+# About ssh keys
+- There are different algorithms. The most common one is RSA but RSA is not
+  considered secure anymore and is in process of being replaced.
+- `ssh` uses asymmetric encryption. I.e. You have a private and a public key.
+- Everyone that has the private key can impersonate you (at least on the
+  cluster).
+- The public key is supposed to be shared with target systems, this is what
+  `ssh-copy-id` does.
+- You can create as many keys as necessary, there is no limit.
+  - *Don't* copy your private key between machines, just create a new one.
+- Secure your private key with a passphrase. This encrypts your private key and
+  it is secure in case you loose your hard drive.
+- You need to enter your password every time you use the key, to avoid this, you
+  can add it to a *keychain*, this way you only have to enter the passphrase
+  once per session. There are different ways to achieve this.
+
+---
+# Using ssh-agent
+
+add the following to your `~/.bashrc`:
+```{bash, eval = FALSE}
+eval `ssh-agent -s`
+```
+
+now you can add the key to the agent with `ssh-add ~/.ssh/id_rsa`. To automatize
+this, you can add the following to your `.ssh/config`:
+```
+AddKeysToAgent yes
+```
+
+Now you will only have to enter the passphrase once per session. There are a
+number of different agents, e.g. the gnome keyring. The above is only one of the
+ways to make your life easier.
+
+---
+# More .ssh/config tricks
+
+You can configure connections, e.g.
+```
+Host login01
+  HostName login01.sc.uni-leipzig.de
+  User $UNILOGIN
+```
+
+allows you to just type `ssh login01` and it will pick the correct user and host
+name automatically. See `man ssh_config` for a detailed descriptions of all
+options.
+
+Note: `$UNILOGIN` is your username on the host
+
+
+---
+# Passwords
+Be careful with your passwords. Don't store them in plain text anywhere, use a
+password manager! E.g. Keepassxc, Gnome Keyring, etc... Firefox can also store
+passwords for you, use a long master password to encrypt password storage.
+
+---
+# In class
+- Configure SSH on your local machine so that you only have to type `ssh
+  login01` to log into `login01`
+    - create an ssh key and copy the public key to the server (use a passphrase!)
+    - configure `ssh` so that your sc user is being used in `*.sc.uni-leipzig.de*`
+    - configure an alias so that `login01` points to
+      `login01.sc.uni-leipzig.de`, do the same for `login02` and `login03`
+    - The configuration should carry over to other programs that use `ssh`, e.g.
+      `scp`
+- Copy your project to the cluster and try to get it to run.

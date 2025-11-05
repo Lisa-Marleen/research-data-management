@@ -1,0 +1,26 @@
+<!-- 01_intro.qmd -->
+
+# Introduction
+
+## Coding setup
+
+Describe your current coding setup. Include the following information:
+- Operating system
+- Text editor/IDE
+- How do you use LLMs for coding?
+- Other information
+
+## Writing setup
+
+Describe your current writing setup. Include the following information:
+- Operating system
+- Word processor/text editor
+- Spell checking/grammar correction
+- How do you use LLMs for writing?
+
+## AI
+
+- How do you use AI (not only LLMs) outside of writing or coding?
+- Do you pay for LLM usage? If yes, do you pay per use or do you have a subscription? (don't answer this one if it is too personal)
+- Do you think AI will influence your future positively or negatively in the short/medium/long term.
+- How do you see yourself using LLMs in the future?
